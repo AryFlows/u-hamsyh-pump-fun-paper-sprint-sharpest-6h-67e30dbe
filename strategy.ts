@@ -7,7 +7,9 @@
 // past ~53 SOL (the curve completes near 85) while buy flow is still net
 // positive over the last 300 slots and the price is up over that window.
 // Those curves are being carried toward completion by other buyers; this bot
-// rides that carry for a quick +8% take-profit, cuts at -25%, and never
+// rides that carry for a quick +8% take-profit, cuts at -30% (a -25% stop
+// whipsawed out of dips that recovered; every stop from -28% to -40% beat it
+// on the dev window, so -30% sits mid-plateau rather than on a peak), and never
 // holds longer than 1200 slots. A curve may be entered at most twice, with a
 // 600-slot cooldown, so one coin cannot dominate the book.
 //
@@ -40,7 +42,7 @@ const COOLDOWN_SLOTS = 600;
 // Exits, measured on liquidation value (sell proceeds after curve fees)
 // against the position's cost including buy fees.
 const TAKE_PROFIT = 1.08;
-const STOP_LOSS = 0.75;
+const STOP_LOSS = 0.7;
 const MAX_HOLD_SLOTS = 1200;
 
 // Guardrail probes.
